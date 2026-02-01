@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #ffc0cb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #b30059;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 2px #ff99bb;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #fff;
+      color: #ff4d88;
+      position: absolute;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 26px;
+      color: #b30059;
+      font-weight: bold;
+    }
+
+    /* HEARTS */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    /* SPARKLES */
+    .sparkle {
+      position: absolute;
+      animation: sparkle 3s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes sparkle {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+    }
+
+    /* CONFETTI */
+    .confetti {
+      position: absolute;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(100vh) rotate(720deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.chosic.com/wp-content/uploads/2021/04/Sweet-Love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1>WILL YOU BE MY VELENTINE SHANU?? 👉🏻👈🏻</h1>
+
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+    const music = document.getElementById("bgMusic");
+
+    let noCount = 0;
+    let musicStarted = false;
+
+    function startMusic() {
+      if (!musicStarted) {
+        music.play();
+        musicStarted = true;
+      }
+    }
+
+    noBtn.addEventListener("click", () => {
+      startMusic();
+      noCount++;
+
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 300 - 150;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      if (noCount >= 3) {
+        yesBtn.style.fontSize = "30px";
+        yesBtn.style.padding = "20px 45px";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      startMusic();
+      result.innerHTML = "YAYYYYY 🥳🥳🫣🫣🤭🤭😘😘😘";
+      launchConfetti();
+    });
+
+    /* HEARTS */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    /* SPARKLES */
+    function createSparkle() {
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.innerHTML = "✨";
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.fontSize = (12 + Math.random() * 18) + "px";
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 3000);
+    }
+    setInterval(createSparkle, 500);
+
+    /* CONFETTI */
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+          ["#ff4d88", "#ffd1dc", "#ffffff", "#ff99bb"][Math.floor(Math.random() * 4)];
+        confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
